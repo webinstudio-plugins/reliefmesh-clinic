@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 420" preserveAspectRatio="none">
+  <title>Meridian Bay exercise map</title>
+  <defs>
+    <pattern id="urban" width="114" height="84" patternUnits="userSpaceOnUse" patternTransform="rotate(-17)">
+      <rect width="114" height="84" fill="#e9ebe5"/>
+      <path d="M0 0H114V84H0ZM0 20H114M0 54H114M20 0V20M43 20V84M83 0V54M93 54V84" stroke="#fdfdf8" fill="none" stroke-width="2.6"/>
+      <path d="M4 5h11v9H4zM27 6h31v7H27zM65 4h12v10H65zM48 42h23v6H48zM4 26h16v21H4zM26 32h10v16H26zM90 24h18v7H90zM87 36h18v12H87zM27 60h10v13H27zM49 60h36v6H49zM51 71h8v8h-8zM66 71h19v8H66zM98 60h11v18H98z" fill="#dfe3db" opacity=".86"/>
+      <path d="M4 58h18v19H4zM87 5h20v9H87z" fill="#d2e4d1"/>
+    </pattern>
+    <pattern id="east" width="105" height="76" patternUnits="userSpaceOnUse" patternTransform="rotate(27)">
+      <rect width="105" height="76" fill="#e7eae3"/>
+      <path d="M0 0H105V76H0ZM0 28H105M0 50H105M29 0V76M52 28V76M83 0V50" stroke="#fdfdfb" fill="none" stroke-width="2.5"/>
+      <path d="M4 6h20v15H4zM34 5h41v8H34zM45 18h30v4H45zM89 6h11v14H89zM5 35h15v8H5zM35 35h11v7H35zM58 34h19v12H58zM35 55h12v15H35zM58 56h28v5H58zM73 67h23v5H73z" fill="#dce2d9"/>
+      <path d="M4 55h18v16H4z" fill="#d1e4ce"/>
+    </pattern>
+    <pattern id="south" width="97" height="88" patternUnits="userSpaceOnUse" patternTransform="rotate(5)">
+      <rect width="97" height="88" fill="#eaebe3"/>
+      <path d="M0 0H97V88H0ZM0 22H97M0 55H97M34 0V88M65 22V55M78 0V22M75 55V88" stroke="white" opacity=".9" fill="none" stroke-width="2.4"/>
+      <path d="M4 4h23v12H4zM39 7h33v10H39zM5 28h12v17H5zM22 26h6v20h-6zM39 34h20v14H39zM72 28h18v13H72zM39 60h24v8H39zM47 72h22v11H47zM80 62h11v15H80z" fill="#dfe2da"/>
+      <path d="M4 61h24v19H4z" fill="#d0e2cc"/>
+    </pattern>
+    <pattern id="grove" width="22" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="6" r="2.4" fill="#9dcbb0"/><circle cx="13" cy="11" r="3.2" fill="#a6ceb1"/>
+    </pattern>
+    <path id="hills" d="M-5-5H341L295 25 271 18 231 42 201 28 169 50 123 62 109 84 62 93 59 120 32 136 22 164-5 159ZM-6 302Q50 300 88 353L138 362 154 423H-6ZM765 -7 755 33 799 71 844 80 824 106 877 122 904 101V-7ZM900 249 841 264 790 293 762 345 752 399 688 423H901Z"/>
+    <path id="bank" d="M416 -5C424 48 487 56 486 94C485 132 447 145 446 191C444 256 556 266 525 307C491 352 405 324 385 385Q380 401 345 425H493Q485 402 516 385C582 352 611 297 567 261C544 242 473 231 481 184C486 151 524 122 517 86C510 44 454 42 449 -5Z"/>
+    <path id="roads" d="M-25 190 92 166Q121 157 148 155L243 127 330 99Q380 85 409 90L489 97 580 119 637 123 749 107 828 103 908 58M9 419 73 350 94 322 202 276 265 250 357 202 428 211 487 209 539 203 606 179 670 113 741 48 734 -9M114 -30 153 77 166 152 228 269 295 361 320 431M324 -5 318 68 331 100 352 176 357 202 338 269 340 349 308 393 303 428M29 263 131 249 167 223 206 219 292 196 347 173 427 169 524 173 557 190 610 245 667 248 712 252 789 234 830 200 875 181 910 177M568 427 603 357 589 301 631 265 654 213 668 113 663 78 596 -9M895 379 829 308 793 233 772 188 750 108 738 44M271 394 329 368 437 319 500 300 589 301 693 315 800 331 906 313M526 -10 536 35 585 116 559 188 539 204 510 257 467 249 427 211 406 167 403 90 389 0M-24 320 87 273 151 251M830 -8 849 68 820 153 832 200 866 256 927 275M640 420 676 361 694 315 707 245 767 188 817 153 915 145M72 105 149 73 315 52 357 51 402 70"/>
+    <path id="artery" d="M-18 217C94 236 154 198 209 212S281 245 345 242S393 211 428 211C525 211 584 242 643 216S722 158 789 167 852 201 924 185M231 -18Q240 15 230 44C207 121 267 133 291 174 319 221 301 266 328 293S399 302 427 315 506 381 609 370Q688 359 771 382"/>
+    <path id="trails" d="M-21 49Q38 73 96 48T205-5M-15 99 26 83 60 72 119 60 154 32 172 15 173-7M-6 132Q14 98 34 96T81 76M-4 351Q56 339 80 364T135 424M-8 390Q60 358 98 429M796 0 802 26 843 47 904 67M818 -6 847 26 923 43M779 432Q820 403 829 362T914 296M837 429Q831 404 852 375T921 341M885 422Q871 400 910 379"/>
+  </defs>
+  <rect width="900" height="420" fill="url(#urban)"/>
+  <path d="M425-8H910V428H442L563 300 460 202 511 89Z" fill="url(#east)"/>
+  <path d="M-10 220 65 224 186 203 274 229 342 238 422 211 568 276 527 429H-10Z" fill="url(#south)"/>
+  <use xlink:href="#hills" fill="#c8e4cb"/><use xlink:href="#hills" fill="url(#grove)" opacity=".35"/>
+  <use xlink:href="#trails" stroke="#a9cdb0" stroke-width="1.5" fill="none" opacity=".85"/>
+  <path d="M182 75 210 64 222 102 193 111ZM257 41 323 21 310 57 268 66ZM272 139 322 125 334 162 279 177ZM18 179 54 171 66 211 16 210ZM384 105 397 101 399 143 413 144 415 159 386 163ZM101 264 135 266 134 289 111 306ZM222 322 277 328 288 352 223 342ZM343 263 414 248 442 280 426 304 392 294 345 273ZM547 53 567 41 612 60 592 90 568 83ZM706 71 729 54 754 96 693 105ZM771 182 802 174 825 193 789 226ZM842 130 884 151 861 177 829 164ZM625 326 677 338 655 365 624 358ZM563 199 601 185 624 223 608 234ZM696 256 755 263 765 295 708 296Z" fill="#c8e3c6"/>
+  <path d="M900 245C854 224 842 279 810 261S751 226 718 227 665 253 624 249 520 227 497 224M458 360C404 370 317 326 252 368S133 425 110 398 52 400-11 374" stroke="#a9d7df" stroke-width="8" fill="none"/>
+  <use xlink:href="#bank" stroke="#cbe5e2" stroke-width="10" fill="#a1d1df"/>
+  <path d="M428-5C439 46 501 54 500 92S462 151 463 191C463 247 571 257 548 310S447 355 429 390Q420 405 409 429" stroke="#bfe1e6" stroke-width="1.8" fill="none"/>
+  <path d="M0 249 87 248 181 209 297 217 337 186 390 192 448 186M480 185 534 153 586 159 635 196 713 208 770 205 813 224 900 216M380 420 427 358 528 327 546 292 464 218 460 186 503 97 460 44 433 0" fill="none" stroke="#92a7a0" stroke-width="1.6" stroke-dasharray="5 5" opacity=".67"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <use xlink:href="#roads" stroke="#d7ded7" stroke-width="6.5"/>
+    <use xlink:href="#roads" stroke="#fdfefa" stroke-width="4.6"/>
+    <use xlink:href="#artery" stroke="#d3d9cc" stroke-width="11"/>
+    <use xlink:href="#artery" stroke="#fffff9" stroke-width="8"/>
+    <use xlink:href="#artery" stroke="#eadfbf" stroke-width="3"/>
+    <path d="M94 422 133 351 173 316 286 286 311 253 363 226 375 168 425 168 517 173 566 183 611 236 617 294 681 348 732 356 795 346 842 381" stroke="#c7cec2" stroke-width="2" stroke-dasharray="4 3"/>
+  </g>
+  <g font-family="Verdana,sans-serif" font-weight="600" font-size="11.5" letter-spacing="3" fill="#667d73" opacity=".76">
+    <text x="171" y="77">SECTOR 1</text><text x="593" y="65">SECTOR 2</text>
+    <text x="111" y="363">SECTOR 3</text><text x="573" y="385">SECTOR 4</text>
+  </g>
+  <g font-size="10" font-family="Verdana,sans-serif" fill="#528f9d" letter-spacing="2" font-style="italic"><text transform="translate(478 377) rotate(-24)">Meridian River</text></g>
+</svg>

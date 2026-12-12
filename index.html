@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#075747">
+  <meta name="description" content="Check stock, ask both partners for route and quote details, or prepare a dispatch ticket. ReliefMesh is a fictional emergency coordination exercise for Meridian Bay.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https: http://localhost:* http://127.0.0.1:* http://*:8083; frame-src 'self' https://webinstudio-plugins.github.io http://localhost:8081 http://*:8083; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; require-trusted-types-for 'script'; trusted-types agentify-website">
+  <title>ClinicPulse · ReliefMesh</title>
+  <link rel="icon" href="./shared/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./shared/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./shared/styles.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./shared/assistant.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body class="clinic" id="top">
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="./shared/mark.svg" width="34" height="34" alt="">ReliefMesh</a>
+      <nav aria-label="ReliefMesh sites">
+        <a data-site="clinic" aria-current="page" href="#top"><span aria-hidden="true" data-icon="clinic" data-size="20"></span>ClinicPulse</a>
+        <a data-site="freight" href="https://webinstudio-plugins.github.io/reliefmesh-freight/"><span aria-hidden="true" data-icon="freight" data-size="20"></span>ColdFreight</a>
+        <a data-site="grid" href="https://webinstudio-plugins.github.io/reliefmesh-grid/"><span aria-hidden="true" data-icon="grid" data-size="20"></span>GridWatch</a>
+      </nav>
+      <a class="btn ask" id="assistant-link" href="#assistant"><span aria-hidden="true" data-icon="spark" data-size="18"></span>Ask assistant</a>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <div class="mast">
+      <div>
+        <h1>Cold-chain overview</h1>
+        <div class="context"><span><span aria-hidden="true" data-icon="pin" data-size="15"></span>Meridian Bay</span><span><span aria-hidden="true" data-icon="clock" data-size="15"></span>14:00 local</span><button id="about" type="button">Exercise data <span aria-hidden="true" data-icon="info" data-size="14"></span></button></div>
+      </div>
+      <button type="button" class="btn primary" id="new-dispatch"><span data-icon="plus" data-size="20"></span>New dispatch</button>
+    </div>
+    <noscript>Enable JavaScript to use these local exercise controls. No AI key is needed for the dashboard.</noscript>
+    <div class="dashboard">
+      <section id="map" class="card map" aria-label="Interactive sector map"></section>
+      <section class="card priorities" aria-labelledby="priority-title">
+        <div class="panel-bar">
+          <h2 id="priority-title">Priority needs <span class="tag-count" id="need-count"></span></h2>
+          <button type="button" class="subtle" id="add-need"><span data-icon="flag" data-size="16"></span>Flag need</button>
+        </div>
+        <div id="needs"></div>
+        <div class="priority-footer"><span data-icon="route"></span>Select a need to check routes and costs.</div>
+      </section>
+    </div>
+    <section class="card records" id="records" aria-label="Inventory and dispatch">
+      <div class="table-tools">
+        <div class="tabs" role="group" aria-label="Clinic records">
+          <button type="button" data-tab="inventory" aria-pressed="true">Clinic inventory</button>
+          <button type="button" data-tab="orders" aria-pressed="false">Dispatch ledger <span id="active-count" class="tag-count"></span></button>
+          <button type="button" data-tab="depot" aria-pressed="false">Depot stock</button>
+        </div>
+        <label class="field-select" id="sector-filter-wrap"><span data-icon="filter" data-size="16"></span><select aria-label="Sector filter" id="sector-filter"></select><span data-icon="down" data-size="14"></span></label>
+      </div>
+      <div id="inventory"></div>
+      <div id="orders" hidden></div>
+      <div id="depot" hidden></div>
+      <p class="error" id="action-error" role="alert" hidden></p>
+    </section>
+    <div class="desk-note"><span><span aria-hidden="true" data-icon="history" data-size="15"></span>Changes stay in this tab</span><span id="status-version"></span></div>
+    <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+      <div class="assistant-intro">
+        <h2 id="assistant-heading" tabindex="-1"><span aria-hidden="true" data-icon="spark" data-size="23"></span> Ask ClinicPulse</h2>
+        <p>Check stock, ask both partners for route and quote details, or prepare a dispatch ticket.</p>
+        <p class="assistant-note">Your chosen AI provider receives messages and data the assistant reads. Keep patient and personal details out of chat. You confirm binding actions before they run.</p>
+        <div class="assistant-setup">
+          <p id="assistant-status" role="status">Connecting the assistant… You can still use the dashboard directly.</p>
+          <button id="open-settings" class="btn" type="button" hidden>AI model settings <span aria-hidden="true" data-icon="down" data-size="15"></span></button>
+        </div>
+        <div class="prompts"><button type="button" data-prompt="Which clinic has the least cold storage time?">Which clinic has the least cold storage time?<span aria-hidden="true" data-icon="external" data-size="15"></span></button><button type="button" data-prompt="Ask both partners about 40 vials of insulin to S2.">Ask both partners about 40 vials of insulin to S2.<span aria-hidden="true" data-icon="external" data-size="15"></span></button><button type="button" data-prompt="Show my active tickets.">Show my active tickets.<span aria-hidden="true" data-icon="external" data-size="15"></span></button></div>
+      </div>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>ReliefMesh · ClinicPulse</span><div><a href="./agent-manifest.json">Agent manifest <span aria-hidden="true" data-icon="external" data-size="15"></span></a><a href="#top">Back to top ↑</a></div></footer>
+  <dialog class="sheet" id="about-panel" aria-labelledby="about-title">
+    <div class="sheet-title"><h2 id="about-title">Meridian Bay exercise</h2><button type="button" class="close" data-close aria-label="Close"><span aria-hidden="true" data-icon="close" data-size="20"></span></button></div>
+    <p>ReliefMesh is a coordination exercise set at 14:00 in a fictional coastal district. The three operators share bulletin BAY-14. Readings, routes and tariffs are exercise data.</p>
+    <p>Use the dashboards without a key. Confirmed changes affect this tab's ledger only. Public bridges start from a clean snapshot. No real delivery, payment, clinical advice or emergency response occurs.</p>
+    <p>The assistant can make reversible edits immediately. You review all binding proposals. Public partner checks run after permission.</p>
+    <a class="btn primary" href="./agent-manifest.json">Inspect agent manifest <span aria-hidden="true" data-icon="external" data-size="18"></span></a>
+  </dialog>
+  <dialog class="sheet" id="need-panel" aria-labelledby="need-title">
+    <div class="sheet-title"><h2 id="need-title">Priority need</h2><button type="button" class="close" data-close aria-label="Close"><span data-icon="close"></span></button></div>
+    <form id="need-form" novalidate>
+      <label>Clinic sector<select id="need-sector"></select></label>
+      <label>Product<select id="need-cargo"></select></label>
+      <label>Requested units<input id="need-units" type="number" inputmode="numeric" min="0" max="600" required></label>
+      <p class="hint" id="need-hint"></p>
+      <p class="error" id="need-error" role="alert" hidden></p>
+      <div class="sheet-actions"><button type="button" class="btn danger" id="clear-need">Clear need</button><button type="submit" class="btn primary">Save need</button></div>
+    </form>
+  </dialog>
+  <dialog class="sheet wide" id="dispatch-panel" aria-labelledby="dispatch-title">
+    <div class="sheet-title"><h2 id="dispatch-title">New dispatch</h2><button type="button" class="close" data-close aria-label="Close"><span data-icon="close"></span></button></div>
+    <form id="dispatch-form" novalidate>
+      <div class="grid-input">
+        <label>Destination<select id="dispatch-sector"></select></label>
+        <label>Product<select id="dispatch-cargo"></select></label>
+        <label>Units<input id="dispatch-units" type="number" min="1" max="600" inputmode="numeric" required></label>
+      </div>
+      <div id="dispatch-quote" aria-live="polite"></div>
+      <p class="error" id="dispatch-error" role="alert" hidden></p>
+      <div id="partner-plan">
+        <div class="panel-bar"><h3>Partner checks</h3><span class="hint">Optional · No AI key</span></div>
+        <div id="peer-cards"></div>
+        <div id="peer-compare" role="status" hidden></div>
+      </div>
+      <p class="hint">This ticket reserves depot stock in this tab. Reserve a courier separately on ColdFreight.</p>
+      <div class="sheet-actions"><button type="button" class="btn" data-close>Go back</button><button type="submit" class="btn primary" id="review-dispatch">Review dispatch <span data-icon="arrow"></span></button></div>
+    </form>
+  </dialog>
+  <div class="toast" role="status" id="toast" hidden></div>
+</body>
+</html>

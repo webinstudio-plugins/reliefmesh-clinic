@@ -1,0 +1,89 @@
+{
+  "brand": "ClinicPulse Assistant",
+  "networks": [
+    {
+      "name": "clinicpulse",
+      "front_man": "clinic_coordinator",
+      "hocon": "./clinicpulse.network.json",
+      "description": "Check clinic supplies, compare a courier quote with road conditions, or prepare a stock allocation for review.",
+      "tags": [
+        "agentified-website",
+        "reliefmesh",
+        "cold-chain",
+        "emergency-exercise"
+      ],
+      "sample_queries": [
+        "Which sector has the least cold storage time and what does it need?",
+        "Ask GridWatch and ColdFreight about sending 40 vials of insulin to S2. Compare the route and ETA with the storage window.",
+        "Flag a need for 8 vials of antivenom in S1.",
+        "Dispatch 40 vials of insulin from Central Depot to S2.",
+        "Show only S3 in my inventory.",
+        "Can you authorize a patient dose or override a flooded road?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://webinstudio-plugins.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Only ColdFreight and GridWatch on the listed origin, after the visitor agrees."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "clinicpulse",
+    "front_man": "clinic_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#096653"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "clinicpulse",
+        "front_man": "clinic_coordinator",
+        "aliases": [
+          "clinicpulse",
+          "clinic_coordinator"
+        ],
+        "url": "clinicpulse"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "list_inventory",
+      "check_clinic_status",
+      "get_dispatch_ledger",
+      "preview_dispatch_order",
+      "flag_priority_need",
+      "set_sector_filter",
+      "commit_emergency_dispatch",
+      "cancel_dispatch_order"
+    ]
+  }
+}

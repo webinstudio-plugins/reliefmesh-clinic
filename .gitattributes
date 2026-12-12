@@ -1,0 +1,4 @@
+# Keep compiler output and the upstream runtime byte-stable on Windows.
+* text=auto eol=lf
+runtime/** -text
+*.woff2 binary

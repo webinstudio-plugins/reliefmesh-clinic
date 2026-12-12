@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <defs><path id="arm" d="M15 1h9a3 3 0 0 1 3 3v6h-5a5 5 0 0 0-5 5v2H5a4 4 0 0 1-4-4v-1h10V5a4 4 0 0 1 4-4Z"/></defs>
+  <use href="#arm" fill="#09856b"/><use href="#arm" transform="rotate(90 20 20)" fill="#075747"/>
+  <use href="#arm" transform="rotate(180 20 20)" fill="#09856b"/><use href="#arm" transform="rotate(270 20 20)" fill="#075747"/>
+</svg>

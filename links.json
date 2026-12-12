@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "networks": {
+    "clinicpulse": {}
+  },
+  "allowed_peers": [
+    "https://webinstudio-plugins.github.io"
+  ]
+}
